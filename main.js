@@ -1,26 +1,10 @@
 /**
- * AdSense Configuration
- * 1. Replace ADSENSE_CLIENT with your real "ca-pub-..." Publisher ID.
- * 2. Update each `data-ad-slot` in index.html with your real Ad Unit Slot IDs.
- * 3. Set USE_PLACEHOLDER = false when deploying to production.
+ * AdSense Configuration (Live Mode)
+ * Publisher ID: ca-pub-4177603653340608
  */
 const ADSENSE_CONFIG = {
   client: "ca-pub-4177603653340608",
-  useAutoAdsOnly: false,
 };
-
-function renderPlaceholder(container) {
-  const isBanner = container.classList.contains("ad-slot--banner");
-  const label = container.dataset.adLabel || "Advertisement";
-  const slotId = container.dataset.adSlot || "0000000000";
-
-  container.innerHTML = `
-    <span class="ad-placeholder-label">${label}</span>
-    <span class="ad-placeholder-size">${
-      isBanner ? "Sticky Bottom Banner (320x50)" : `Responsive In-Article Ad (Slot ${slotId})`
-    }</span>
-  `;
-}
 
 function renderLiveAd(container) {
   const slotId = container.dataset.adSlot;
@@ -48,25 +32,9 @@ function renderLiveAd(container) {
 function initAds() {
   const adContainers = document.querySelectorAll(".ad-slot");
   const bottomBar = document.getElementById("bottomAdBar");
-  const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
-
-  if (ADSENSE_CONFIG.useAutoAdsOnly && !isPreview) {
-    adContainers.forEach((container) => {
-      container.style.display = "none";
-    });
-    if (bottomBar) {
-      bottomBar.classList.add("is-hidden");
-      document.body.classList.add("bottom-ad-closed");
-    }
-    return;
-  }
 
   adContainers.forEach((container) => {
-    if (isPreview) {
-      renderPlaceholder(container);
-    } else {
-      renderLiveAd(container);
-    }
+    renderLiveAd(container);
   });
 
   const closeBtn = document.getElementById("closeBottomAd");
