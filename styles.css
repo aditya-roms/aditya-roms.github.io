@@ -372,6 +372,11 @@ code {
   display: none;
 }
 
+/* Hide empty sticky bottom bar until AdSense fills the ad unit */
+.bottom-ad-bar:not(:has(ins[data-ad-status="filled"])) {
+  display: none;
+}
+
 .bottom-ad-close {
   position: absolute;
   top: -24px;
