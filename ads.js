@@ -5,7 +5,7 @@
  * 3. Set USE_PLACEHOLDER = false when deploying to production.
  */
 const ADSENSE_CONFIG = {
-  client: "ca-pub-4064259722185989",
+  client: "ca-pub-4177603653340608",
   usePlaceholder: true,
 };
 
