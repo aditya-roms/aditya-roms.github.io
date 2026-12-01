@@ -6,7 +6,7 @@
  */
 const ADSENSE_CONFIG = {
   client: "ca-pub-4177603653340608",
-  useAutoAdsOnly: true,
+  useAutoAdsOnly: false,
 };
 
 function renderPlaceholder(container) {

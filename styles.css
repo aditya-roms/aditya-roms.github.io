@@ -334,6 +334,7 @@ code {
 .ad-slot--live {
   background: transparent;
   border: none;
+  min-height: 0;
 }
 
 .ad-placeholder-label {
