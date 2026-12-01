@@ -6,7 +6,7 @@
  */
 const ADSENSE_CONFIG = {
   client: "ca-pub-4177603653340608",
-  usePlaceholder: true,
+  useAutoAdsOnly: true,
 };
 
 function renderPlaceholder(container) {
@@ -47,16 +47,24 @@ function renderLiveAd(container) {
 
 function initAds() {
   const adContainers = document.querySelectorAll(".ad-slot");
-  adContainers.forEach((container) => {
-    if (ADSENSE_CONFIG.usePlaceholder || ADSENSE_CONFIG.client.includes("XXXX")) {
-      renderPlaceholder(container);
-    } else {
-      renderLiveAd(container);
+  const bottomBar = document.getElementById("bottomAdBar");
+
+  if (ADSENSE_CONFIG.useAutoAdsOnly) {
+    adContainers.forEach((container) => {
+      container.style.display = "none";
+    });
+    if (bottomBar) {
+      bottomBar.classList.add("is-hidden");
+      document.body.classList.add("bottom-ad-closed");
     }
+    return;
+  }
+
+  adContainers.forEach((container) => {
+    renderLiveAd(container);
   });
 
   const closeBtn = document.getElementById("closeBottomAd");
-  const bottomBar = document.getElementById("bottomAdBar");
 
   if (closeBtn && bottomBar) {
     closeBtn.addEventListener("click", () => {
