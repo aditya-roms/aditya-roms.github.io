@@ -48,8 +48,9 @@ function renderLiveAd(container) {
 function initAds() {
   const adContainers = document.querySelectorAll(".ad-slot");
   const bottomBar = document.getElementById("bottomAdBar");
+  const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
 
-  if (ADSENSE_CONFIG.useAutoAdsOnly) {
+  if (ADSENSE_CONFIG.useAutoAdsOnly && !isPreview) {
     adContainers.forEach((container) => {
       container.style.display = "none";
     });
@@ -61,7 +62,11 @@ function initAds() {
   }
 
   adContainers.forEach((container) => {
-    renderLiveAd(container);
+    if (isPreview) {
+      renderPlaceholder(container);
+    } else {
+      renderLiveAd(container);
+    }
   });
 
   const closeBtn = document.getElementById("closeBottomAd");
