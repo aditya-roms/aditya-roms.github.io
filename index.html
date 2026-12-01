@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Bootloader Lockdown: How Google, Vivo, Xiaomi &amp; Samsung Trap Users in Closed Ecosystems</title>
+  <title>The Bootloader Lockdown: How Google, Vivo, Asus, Xiaomi &amp; Samsung Trap Users</title>
   <meta
     name="description"
-    content="Deep investigation & real-world app tests on Android bootloader unlocking, Google Play Integrity API lock-in, Vivo's total lockdown, Xiaomi HyperOS quotas, and Samsung One UI."
+    content="Deep investigation &amp; real-world tests on Android bootloader unlocking, Verified Boot (Green/Yellow/Orange/Red), KeyMint &amp; StrongBox, Google Play Integrity lock-in, Vivo, Asus, Xiaomi HyperOS, OnePlus, Samsung One UI, Motorola &amp; Sony."
   />
   <link rel="canonical" href="https://aditya-roms.github.io/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="The Bootloader Lockdown: How Google, Vivo, Xiaomi &amp; Samsung Trap Users" />
-  <meta property="og:description" content="Deep investigation &amp; real-world app tests on Play Integrity lock-in, Vivo's total bootloader lockdown, Xiaomi HyperOS quotas, and Samsung One UI." />
+  <meta property="og:title" content="The Bootloader Lockdown: How Google, Vivo, Asus, Xiaomi &amp; Samsung Trap Users" />
+  <meta property="og:description" content="Deep investigation &amp; real-world tests on Play Integrity lock-in, Verified Boot, KeyMint/StrongBox, Vivo's total lockdown, Asus, Xiaomi HyperOS, and Samsung One UI." />
   <meta property="og:url" content="https://aditya-roms.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="styles.css" />
@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <span class="brand">OpenDevice Report</span>
-      <span class="badge">2026 Investigation</span>
+      <span class="badge">2026 Deep Research</span>
     </div>
   </header>
 
@@ -36,9 +36,9 @@
       <div class="article-meta">
         <span>Updated Dec 2026</span>
         <span>&bull;</span>
-        <span>14 min read</span>
+        <span>22 min read</span>
         <span>&bull;</span>
-        <span>Lab Tests Included</span>
+        <span>10-Brand Test Report</span>
       </div>
 
       <h1>The Bootloader Lockdown: How Google &amp; Phone Makers Are Trapping Android Users in a Walled Garden</h1>
@@ -46,34 +46,33 @@
       <!-- SECTION 1 -->
       <section class="content-block">
         <p>
-          For more than a decade, Android's biggest promise was simple: if you
-          paid for the hardware, you owned it. Unlike Apple's iPhone, you could
-          unlock the bootloader, replace bloated factory software with a clean
-          custom ROM like LineageOS or GrapheneOS, block trackers at the kernel
-          level, and keep an older phone secure years after the manufacturer
-          abandoned it. Between 2024 and 2026, however, that freedom has been
-          dismantled from both ends—<strong>Google</strong> tightening software
-          attestation through the Play Integrity API, and major brands like
-          <strong>Vivo, Xiaomi, and Samsung</strong> slamming the bootloader
-          door shut.
+          For more than a decade, Android's defining advantage over Apple's
+          iPhone was real hardware ownership: if you bought a smartphone, you
+          could unlock its bootloader, replace bloated factory software with a
+          clean custom ROM like LineageOS or GrapheneOS, block telemetry at the
+          kernel level, and keep an older device patched years after the
+          manufacturer abandoned it. Between 2024 and 2026, however, that freedom
+          has been systematically dismantled from both sides—<strong>Google</strong>
+          tightening hardware-backed attestation through the Play Integrity API,
+          and major manufacturers like <strong>Vivo, Asus, Xiaomi, and Samsung</strong>
+          locking down the bootloader itself.
         </p>
       </section>
 
-      <!-- AD SLOT 1 -->
       <div class="ad-slot" data-ad-slot="1111111111" data-ad-label="Advertisement"></div>
 
       <!-- SECTION 2 -->
       <section class="content-block">
         <h2>1. How Android Went From Open Playground to Closed Fortress</h2>
         <p>
-          In the early 2010s, bootloader unlocking was practically celebrated.
-          Google's Nexus lineup shipped with a single <code>fastboot oem unlock</code>
-          command, Xiaomi built its early fanbase on MIUI developer ROMs, and
-          community forums thrived. The shift began quietly when Google
-          introduced SafetyNet in 2014, accelerated with hardware-backed key
-          attestation in Android 8–13, and culminated in the mandatory
-          <strong>Play Integrity API</strong> transition—turning software
-          modification from a tinkerer's right into an instant penalty.
+          In the early 2010s, bootloader unlocking was celebrated across the
+          industry. Google's Nexus phones shipped with a simple
+          <code>fastboot oem unlock</code> command, Xiaomi built its early
+          reputation on MIUI developer ROMs, and Asus shipped official unlock
+          utilities. The shift started quietly when Google introduced SafetyNet
+          in 2014, accelerated with hardware-backed key attestation in Android
+          8–13, and reached a tipping point in 2024–2026 as Play Integrity
+          tightened alongside OEM server shutdowns.
         </p>
 
         <figure class="tutorial-figure">
@@ -95,12 +94,12 @@
             <text x="70" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">Launched</text>
 
             <circle cx="185" cy="105" r="9" fill="#22c55e" />
-            <text x="185" y="72" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">2018–21</text>
-            <text x="185" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Vivo / Huawei</text>
+            <text x="185" y="72" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">2018–23</text>
+            <text x="185" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Vivo &amp; Asus</text>
             <text x="185" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">End Unlocking</text>
 
             <circle cx="310" cy="105" r="9" fill="#f59e0b" />
-            <text x="310" y="72" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">2023–24</text>
+            <text x="310" y="72" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">2024</text>
             <text x="310" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Play Integrity</text>
             <text x="310" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">+ HyperOS Quotas</text>
 
@@ -118,22 +117,94 @@
         </figure>
       </section>
 
-      <!-- AD SLOT 2 -->
       <div class="ad-slot" data-ad-slot="2222222222" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 3 -->
+      <!-- SECTION 3: VERIFIED BOOT STATES -->
       <section class="content-block">
-        <h2>2. Google's Play Integrity Trap: The 3 Verdict Tiers</h2>
+        <h2>2. Android Verified Boot: Green, Yellow, Orange &amp; Red States</h2>
         <p>
-          Even when your phone's hardware allows unlocking, Google's
-          <strong>Play Integrity API</strong> checks your device's cryptographic
-          root of trust inside the Trusted Execution Environment (TEE) or
-          StrongBox chip. It returns three verdict levels to apps:
-          <code>MEETS_BASIC_INTEGRITY</code>,
-          <code>MEETS_DEVICE_INTEGRITY</code>, and
-          <code>MEETS_STRONG_INTEGRITY</code>. An unlocked bootloader
-          immediately fails both Device and Strong verdicts—even if you are
-          running an unrooted, privacy-focused custom OS with zero malware.
+          To understand why unlocking a bootloader breaks apps, you have to look
+          at <strong>Android Verified Boot (AVB)</strong> and
+          <code>dm-verity</code>. Every time an Android phone powers on, the
+          bootloader checks a cryptographic chain of trust from the hardware up
+          to the system and vendor partitions, classifying the device into one of
+          four states:
+        </p>
+
+        <figure class="tutorial-figure">
+          <svg
+            viewBox="0 0 600 220"
+            class="diagram-svg"
+            role="img"
+            aria-label="Android Verified Boot four states: Green, Yellow, Orange, and Red"
+          >
+            <rect width="600" height="220" rx="10" fill="#0f172a" />
+            <text x="300" y="28" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">
+              ANDROID VERIFIED BOOT (AVB) STATES
+            </text>
+
+            <rect x="20" y="52" width="128" height="142" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+            <text x="84" y="80" text-anchor="middle" fill="#ecfdf5" font-size="13" font-weight="700">GREEN</text>
+            <text x="84" y="104" text-anchor="middle" fill="#a7f3d0" font-size="10">Locked Bootloader</text>
+            <text x="84" y="122" text-anchor="middle" fill="#a7f3d0" font-size="10">+ Official OEM OS</text>
+            <text x="84" y="164" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">Full App Trust</text>
+
+            <rect x="164" y="52" width="128" height="142" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="228" y="80" text-anchor="middle" fill="#fffbeb" font-size="13" font-weight="700">YELLOW</text>
+            <text x="228" y="104" text-anchor="middle" fill="#fde68a" font-size="10">Locked Bootloader</text>
+            <text x="228" y="122" text-anchor="middle" fill="#fde68a" font-size="10">+ Custom AVB Key</text>
+            <text x="228" y="164" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700">Often Penalized</text>
+
+            <rect x="308" y="52" width="128" height="142" rx="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.5" />
+            <text x="372" y="80" text-anchor="middle" fill="#fff7ed" font-size="13" font-weight="700">ORANGE</text>
+            <text x="372" y="104" text-anchor="middle" fill="#fed7aa" font-size="10">Unlocked Bootloader</text>
+            <text x="372" y="122" text-anchor="middle" fill="#fed7aa" font-size="10">Custom ROM / Root</text>
+            <text x="372" y="164" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700">Integrity Fails</text>
+
+            <rect x="452" y="52" width="128" height="142" rx="8" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" />
+            <text x="516" y="80" text-anchor="middle" fill="#fef2f2" font-size="13" font-weight="700">RED</text>
+            <text x="516" y="104" text-anchor="middle" fill="#fecaca" font-size="10">dm-verity Corrupt</text>
+            <text x="516" y="122" text-anchor="middle" fill="#fecaca" font-size="10">Tampered / Damaged</text>
+            <text x="516" y="164" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">Refuses to Boot</text>
+          </svg>
+          <figcaption>Figure 2: Verified Boot states—unlocking puts your phone in Orange State, breaking hardware trust.</figcaption>
+        </figure>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="3333333333" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 4: KEYMINT & STRONGBOX -->
+      <section class="content-block">
+        <h2>3. KeyMint &amp; StrongBox: Why Hardware Won't Lie</h2>
+        <p>
+          In older Android versions, you could hide root or a custom ROM by
+          spoofing build properties in software. Modern Android replaced
+          Keymaster with <strong>KeyMint</strong> and added
+          <strong>StrongBox</strong>—a dedicated physical secure element
+          separate from the main processor. When a phone boots in an
+          <strong>Orange State</strong> (unlocked bootloader), KeyMint and
+          StrongBox cryptographically sign an attestation certificate stating
+          that the bootloader is unlocked. Because the hardware itself refuses to
+          lie, simple software spoofing no longer fools Google's servers.
+        </p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="4444444444" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 5: PLAY INTEGRITY 3 TIERS -->
+      <section class="content-block">
+        <h2>4. Google's Play Integrity Trap: The 3 Verdict Tiers</h2>
+        <p>
+          Google's <strong>Play Integrity API</strong> turns those hardware
+          attestation signals into three verdicts that app developers can enforce:
+          <code>MEETS_BASIC_INTEGRITY</code> (recognizes a generic Android
+          environment, though increasingly sensitive to kernel strings),
+          <code>MEETS_DEVICE_INTEGRITY</code> (requires a genuine, unmodified
+          Google-certified system image on Android 13+), and
+          <code>MEETS_STRONG_INTEGRITY</code> (requires hardware-backed proof of
+          a locked bootloader via KeyMint/StrongBox). Unlocking your bootloader
+          immediately strips away Device and Strong Integrity—even on an
+          unrooted, privacy-hardened OS.
         </p>
 
         <figure class="tutorial-figure">
@@ -150,19 +221,19 @@
 
             <rect x="24" y="58" width="122" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
             <text x="85" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">1. Unlock</text>
-            <text x="85" y="106" text-anchor="middle" fill="#cbd5e1" font-size="11">Bootloader</text>
+            <text x="85" y="106" text-anchor="middle" fill="#cbd5e1" font-size="11">Orange State</text>
 
             <path d="M150 94 L172 94" stroke="#64748b" stroke-width="2" />
 
             <rect x="176" y="58" width="126" height="72" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
-            <text x="239" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">2. TEE Check</text>
-            <text x="239" y="106" text-anchor="middle" fill="#fcd34d" font-size="11">Hardware Fails</text>
+            <text x="239" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">2. KeyMint</text>
+            <text x="239" y="106" text-anchor="middle" fill="#fcd34d" font-size="11">Reports Unlocked</text>
 
             <path d="M306 94 L328 94" stroke="#64748b" stroke-width="2" />
 
             <rect x="332" y="58" width="122" height="72" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.5" />
             <text x="393" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">3. Verdict Lost</text>
-            <text x="393" y="106" text-anchor="middle" fill="#fca5a5" font-size="10">DEVICE_INTEGRITY</text>
+            <text x="393" y="106" text-anchor="middle" fill="#fca5a5" font-size="10">DEVICE / STRONG</text>
 
             <path d="M458 94 L480 94" stroke="#64748b" stroke-width="2" />
 
@@ -175,25 +246,24 @@
               Result: Even clean, unrooted custom ROMs are treated like compromised devices
             </text>
             <text x="300" y="206" text-anchor="middle" fill="#94a3b8" font-size="11">
-              Users must stay on Google-certified stock firmware to keep daily financial apps working.
+              Users are forced back onto Google-certified stock firmware to keep daily financial apps working.
             </text>
           </svg>
-          <figcaption>Figure 2: Hardware-backed Play Integrity blocks everyday apps on unlocked devices.</figcaption>
+          <figcaption>Figure 3: Hardware-backed Play Integrity blocks everyday apps on unlocked devices.</figcaption>
         </figure>
       </section>
 
-      <!-- AD SLOT 3 -->
-      <div class="ad-slot" data-ad-slot="3333333333" data-ad-label="Advertisement"></div>
+      <div class="ad-slot" data-ad-slot="5555555555" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 4: APP COMPATIBILITY TESTS -->
+      <!-- SECTION 6: APP COMPATIBILITY TESTS -->
       <section class="content-block">
-        <h2>3. Real-World App Compatibility Tests (Locked vs. Unlocked)</h2>
+        <h2>5. Real-World App &amp; DRM Test Matrix (Locked vs. Unlocked)</h2>
         <p>
-          To measure how severe the ecosystem lock-in has become, we compiled
-          real-world compatibility behavior across the most common daily app
-          categories on Android 14–16 devices. Notice how unlocking the
-          bootloader—even without root—breaks essential services that millions
-          of smartphone users depend on every day.
+          To measure the practical cost of leaving Google's certified stock
+          ecosystem, we compiled observed behavior across the most important
+          daily app categories on Android 14–16. Notice how many essential tools
+          break simply from having an unlocked bootloader—even with zero root
+          binaries installed.
         </p>
 
         <figure class="tutorial-figure">
@@ -230,13 +300,13 @@
                   <td><strong>Gov ID &amp; Corporate MDM</strong><br /><small>DigiLocker, Intune, Teams</small></td>
                   <td><span class="pill pill-blue">Pass</span></td>
                   <td><span class="pill pill-red">Blocked</span></td>
-                  <td>Enterprise policy blocks work email &amp; VPN access immediately.</td>
+                  <td>Enterprise policy blocks work email, Teams, &amp; VPN access immediately.</td>
                 </tr>
                 <tr>
                   <td><strong>RCS Messaging</strong><br /><small>Google Messages</small></td>
                   <td><span class="pill pill-blue">Pass</span></td>
                   <td><span class="pill pill-amber">Unstable</span></td>
-                  <td>RCS chat registration can silently fail if Play Integrity drops.</td>
+                  <td>RCS chat registration silently fails if Play Integrity drops.</td>
                 </tr>
                 <tr>
                   <td><strong>Competitive Games</strong><br /><small>BGMI, COD Mobile, Genshin</small></td>
@@ -244,87 +314,113 @@
                   <td><span class="pill pill-amber">Flagged</span></td>
                   <td>Anti-cheat triggers instant kick or temporary account ban risk.</td>
                 </tr>
+                <tr>
+                  <td><strong>AI &amp; OEM Cloud Features</strong><br /><small>Samsung Pass, Galaxy AI, Mi Cloud</small></td>
+                  <td><span class="pill pill-blue">Pass</span></td>
+                  <td><span class="pill pill-red">Revoked</span></td>
+                  <td>Knox 0x1 or unlocked bootloader disables Secure Folder &amp; DRM keys.</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <figcaption>Figure 3: Real-world app &amp; DRM test matrix comparing locked stock vs. unlocked bootloaders.</figcaption>
+          <figcaption>Figure 4: Real-world app &amp; DRM test matrix comparing locked stock vs. unlocked bootloaders.</figcaption>
         </figure>
       </section>
 
-      <!-- AD SLOT 4 -->
-      <div class="ad-slot" data-ad-slot="5555555555" data-ad-label="Advertisement"></div>
+      <div class="ad-slot" data-ad-slot="6666666666" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 5: VIVO & IQOO -->
+      <!-- SECTION 7: VIVO & IQOO -->
       <section class="content-block">
-        <h2>4. Vivo &amp; iQOO: The Total Bootloader Lockdown</h2>
+        <h2>6. Vivo &amp; iQOO: The Total Bootloader Lockdown</h2>
         <p>
           Among major Android manufacturers, <strong>Vivo</strong> (along with
-          its performance sub-brand <strong>iQOO</strong>) enforces one of the
-          strictest hardware lockouts in the industry. Vivo provides
-          <strong>zero official unlock tools, zero fastboot unlock tokens, and
-          no developer portal</strong>. Attempting <code>fastboot flashing unlock</code>
-          or custom OEM commands is rejected at the bootloader level.
+          its performance sub-brand <strong>iQOO</strong>) enforces a complete
+          hardware lockout. Vivo provides <strong>zero official unlock tools,
+          zero fastboot unlock tokens, and no developer unlock portal</strong>.
+          Standard <code>fastboot flashing unlock</code> commands are rejected
+          immediately at the bootloader level.
         </p>
 
         <div class="callout callout--warn">
-          <strong>Risk Warning:</strong> Because Vivo offers no official path,
-          the only way people ever attempt to bypass Vivo's lock is via leaked
-          EDL (Emergency Download) loaders or hardware test-point exploits—which
-          frequently result in permanent <strong>hard-bricks</strong> and voided
-          motherboards.
+          <strong>Hard-Brick Warning:</strong> Because Vivo offers no official
+          path, the only way anyone ever attempts to unlock a Vivo or iQOO phone
+          is via leaked EDL (Emergency Download) loaders or hardware test-point
+          exploits—which carry a high risk of permanent <strong>hard-bricks</strong>.
         </div>
       </section>
 
-      <!-- AD SLOT 5 -->
-      <div class="ad-slot" data-ad-slot="6666666666" data-ad-label="Advertisement"></div>
-
-      <!-- SECTION 6: XIAOMI HYPEROS -->
-      <section class="content-block">
-        <h2>5. Xiaomi HyperOS: Death by Quotas &amp; Waiting Rooms</h2>
-        <p>
-          Xiaomi used to be the king of custom ROMs, but the transition from
-          MIUI to <strong>HyperOS</strong> introduced a gauntlet of artificial
-          barriers. Users must now apply through the Xiaomi Community app,
-          maintain an older active account, race against <strong>strict daily
-          global authorization quotas</strong> that sell out in seconds, and
-          abide by a <strong>1-device-per-year</strong> limit. Worse still,
-          Xiaomi shut down unlock infrastructure for several legacy devices and
-          blocks official OTA updates if a HyperOS phone remains unlocked.
-        </p>
-      </section>
-
-      <!-- AD SLOT 6 -->
       <div class="ad-slot" data-ad-slot="7777777777" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 7: SAMSUNG ONE UI & KNOX -->
+      <!-- SECTION 8: ASUS SHUTDOWN -->
       <section class="content-block">
-        <h2>6. Samsung One UI: Hidden Toggles &amp; Permanent Knox 0x1</h2>
+        <h2>7. Asus: The Quiet Exit &amp; Permanent Server Shutdown</h2>
         <p>
-          Samsung long locked US and Canadian Snapdragon models, while leaving
-          international Exynos and global models unlockable. However, newer
-          <strong>One UI</strong> builds (including One UI 8) have begun hiding
-          or disabling the <em>OEM Unlocking</em> toggle even on international
-          units using system flags such as
-          <code>androidboot.other.locked=1</code>. Even on models where
-          unlocking still works, the moment you flash unsigned software, an
-          irreversible hardware e-fuse trips <strong>Samsung Knox (0x1)</strong>—permanently
-          killing Samsung Pay, Secure Folder, and Samsung Pass even if you
-          relock the phone later.
+          Asus used to support enthusiasts with an official Bootloader Unlock
+          Tool for its Zenfone and ROG Phone lineups. In late 2023, however, the
+          unlock portal went offline "for maintenance" and never returned. Asus
+          subsequently confirmed that <strong>all phones released after January
+          2024</strong> (including the ROG Phone 8 series and newer) will never
+          receive an official unlock tool, and legacy servers for older models
+          like the Zenfone 9 and Zenfone 10 were permanently shut down.
         </p>
       </section>
 
-      <!-- AD SLOT 7 -->
       <div class="ad-slot" data-ad-slot="8888888888" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 8: OEM COMPARISON -->
+      <!-- SECTION 9: XIAOMI HYPEROS -->
       <section class="content-block">
-        <h2>7. OEM Freedom Scorecard (2025–2026)</h2>
+        <h2>8. Xiaomi HyperOS: Quotas, 1-Device Caps &amp; Legacy Cutoffs</h2>
         <p>
-          When you compare all major smartphone brands side by side, a clear
-          pattern emerges: manufacturers either block unlocking outright (Vivo,
-          Oppo/Realme, Huawei) or bury it behind quotas and hardware penalties
-          (Xiaomi, Samsung), while Google leaves Pixel hardware unlockable
-          knowing Play Integrity will punish you anyway.
+          Xiaomi transitioned from MIUI's relatively accessible unlock tool to
+          strict controls under <strong>HyperOS</strong>. Users must now apply
+          inside the Xiaomi Community app, maintain an older active account,
+          compete against <strong>daily global authorization quotas</strong>
+          that exhaust within seconds, and obey a strict
+          <strong>1-device-per-year limit</strong> (down from three). Once
+          approved, a tight 14-day binding window applies, legacy unlock servers
+          for older models have been shut down, and official OTA updates are
+          blocked while unlocked.
+        </p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="9999999999" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 10: SAMSUNG ONE UI -->
+      <section class="content-block">
+        <h2>9. Samsung One UI: Hidden Toggles &amp; Permanent Knox 0x1</h2>
+        <p>
+          Samsung has long locked US and Canadian Snapdragon variants, while
+          historically leaving international models unlockable. Starting with
+          recent <strong>One UI</strong> updates (including One UI 8), Samsung
+          began hiding or suppressing the <em>OEM Unlocking</em> toggle even on
+          international Galaxy flagships and foldables via system flags like
+          <code>androidboot.other.locked=1</code>. And on models where unlocking
+          is still possible, flashing unsigned firmware permanently blows the
+          <strong>Samsung Knox (0x1)</strong> hardware e-fuse—breaking Samsung
+          Pay, Secure Folder, and Samsung Pass forever, even after relocking.
+        </p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="1010101010" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 11: ONEPLUS, OPPO, MOTOROLA, SONY, NOTHING -->
+      <section class="content-block">
+        <h2>10. OnePlus, Oppo, Motorola, Sony &amp; Nothing: A Divided World</h2>
+        <p>
+          Outside the big three, policies vary sharply by brand and region.
+          <strong>OnePlus</strong> still allows straightforward
+          <code>fastboot flashing unlock</code> on Global OxygenOS models, but
+          its Chinese ColorOS models require "Deep Testing" with a 60-day
+          account, <strong>real-name KYC + face verification</strong>, a 7-day
+          review wait, and a 4-device/year cap. <strong>Oppo and Realme</strong>
+          have removed Deep Testing portals on most models.
+          <strong>Motorola</strong> allows retail-unlocked phones via token, but
+          permanently blocks carrier models. <strong>Sony</strong> keeps its
+          Open Devices portal open for international Xperia phones, yet unlocking
+          permanently wipes proprietary camera image-processing keys. Only
+          <strong>Google Pixel</strong> and <strong>Nothing</strong> still keep
+          hardware unlocking simple—while Google's Play Integrity enforces the
+          lock-in at the app layer instead.
         </p>
 
         <figure class="tutorial-figure">
@@ -334,7 +430,7 @@
                 <tr>
                   <th>Brand</th>
                   <th>2025–2026 Status</th>
-                  <th>Primary Obstacle</th>
+                  <th>Primary Obstacle / Penalty</th>
                 </tr>
               </thead>
               <tbody>
@@ -344,9 +440,19 @@
                   <td>Zero official unlock portals or tools.</td>
                 </tr>
                 <tr>
+                  <td><strong>Asus</strong></td>
+                  <td><span class="pill pill-red">Discontinued</span></td>
+                  <td>Servers shut down; no unlock tool for post-Jan 2024 phones.</td>
+                </tr>
+                <tr>
                   <td><strong>Oppo / Realme</strong></td>
                   <td><span class="pill pill-red">Mostly Locked</span></td>
-                  <td>Deep Testing unlock apps removed on most models.</td>
+                  <td>Deep Testing portals removed on most global/regional models.</td>
+                </tr>
+                <tr>
+                  <td><strong>OnePlus (China)</strong></td>
+                  <td><span class="pill pill-amber">KYC Gated</span></td>
+                  <td>60-day account, real-name face verification, 7-day wait.</td>
                 </tr>
                 <tr>
                   <td><strong>Samsung</strong></td>
@@ -359,27 +465,41 @@
                   <td>Community approval, daily quotas, 1 device/year cap.</td>
                 </tr>
                 <tr>
-                  <td><strong>Google Pixel</strong></td>
+                  <td><strong>Motorola</strong></td>
+                  <td><span class="pill pill-amber">Retail Only</span></td>
+                  <td>Retail units use token portal; carrier variants permanently locked.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sony Xperia</strong></td>
+                  <td><span class="pill pill-amber">Camera Penalty</span></td>
+                  <td>Developer portal works, but wipes proprietary camera keys.</td>
+                </tr>
+                <tr>
+                  <td><strong>OnePlus (Global)</strong></td>
                   <td><span class="pill pill-blue">Unlockable*</span></td>
-                  <td>Hardware unlocks, but Play Integrity blocks key apps.</td>
+                  <td>Hardware unlocks easily; Play Integrity blocks key apps.</td>
+                </tr>
+                <tr>
+                  <td><strong>Pixel / Nothing</strong></td>
+                  <td><span class="pill pill-blue">Unlockable*</span></td>
+                  <td>Simple fastboot unlock; Play Integrity blocks key apps.</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <figcaption>Figure 4: Bootloader unlock policies across major Android brands in 2025–2026.</figcaption>
+          <figcaption>Figure 5: Complete 10-brand bootloader unlock policy comparison (2025–2026).</figcaption>
         </figure>
       </section>
 
-      <!-- AD SLOT 8 -->
-      <div class="ad-slot" data-ad-slot="9999999999" data-ad-label="Advertisement"></div>
+      <div class="ad-slot" data-ad-slot="1212121212" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 9: INTERACTIVE SELF-CHECKER -->
+      <!-- SECTION 12: INTERACTIVE SELF-CHECKER -->
       <section class="content-block">
-        <h2>8. Interactive Test: Check Your Phone's Expected Verdict</h2>
+        <h2>11. Interactive Test: Check Your Phone's Expected Verdict</h2>
         <p>
-          Want to see how Google's Play Integrity and OEM policies affect your
-          specific setup? Select your phone brand and bootloader state below to
-          run an instant compatibility check based on our test matrix.
+          Select your phone brand and current bootloader state below to run an
+          instant compatibility check based on our 10-brand policy and Play
+          Integrity test matrix.
         </p>
 
         <div class="checker-card">
@@ -388,9 +508,14 @@
               <label for="checkBrand">Phone Brand</label>
               <select id="checkBrand">
                 <option value="vivo">Vivo / iQOO</option>
+                <option value="asus">Asus (Zenfone / ROG)</option>
                 <option value="xiaomi">Xiaomi / Redmi / Poco (HyperOS)</option>
                 <option value="samsung">Samsung Galaxy (One UI)</option>
                 <option value="oppo">Oppo / Realme</option>
+                <option value="oneplus_cn">OnePlus (China ColorOS)</option>
+                <option value="oneplus_global">OnePlus (Global OxygenOS)</option>
+                <option value="motorola">Motorola (Moto G / Edge / Razr)</option>
+                <option value="sony">Sony Xperia</option>
                 <option value="pixel">Google Pixel / Nothing</option>
               </select>
             </div>
@@ -407,82 +532,92 @@
         </div>
       </section>
 
-      <!-- AD SLOT 9 -->
-      <div class="ad-slot" data-ad-slot="1010101010" data-ad-label="Advertisement"></div>
-
-      <!-- SECTION 10: THE BYPASS TREADMILL -->
-      <section class="content-block">
-        <h2>9. The Exhausting "Play Integrity Fix" Treadmill</h2>
-        <p>
-          In response to Google's crackdown, the modding community built tools
-          like <strong>Magisk</strong>, <strong>KernelSU</strong>,
-          <strong>Play Integrity Fix</strong>, and <strong>Tricky Store</strong>
-          to spoof device fingerprints and hardware attestation certificates.
-          However, Google now aggressively detects and revokes leaked OEM
-          cryptographic "keyboxes"—sometimes within days. A banking app that
-          works on Monday can suddenly fail at a grocery checkout on Friday,
-          pushing exhausted power users back to locked stock phones.
-        </p>
-      </section>
-
-      <!-- AD SLOT 10 -->
-      <div class="ad-slot" data-ad-slot="1212121212" data-ad-label="Advertisement"></div>
-
-      <!-- SECTION 11: E-WASTE & RIGHT TO REPAIR -->
-      <section class="content-block">
-        <h2>10. Right-to-Repair, E-Waste &amp; The Ecosystem Trap</h2>
-        <p>
-          Beyond enthusiast freedom, locking bootloaders creates a massive
-          <strong>e-waste problem</strong>. When a budget or mid-range phone
-          stops receiving security patches after 2–3 years, an unlockable
-          bootloader lets the community extend its life with modern Android
-          releases for another 3–5 years. When brands like Vivo lock the
-          bootloader permanently—and Google blocks apps on unlocked devices—perfectly
-          working hardware is forced into landfills simply to keep users inside
-          Google's certified ecosystem.
-        </p>
-      </section>
-
-      <!-- AD SLOT 11 -->
       <div class="ad-slot" data-ad-slot="1313131313" data-ad-label="Advertisement"></div>
 
-      <!-- SECTION 12: FAQ & CONCLUSION -->
+      <!-- SECTION 13: THE BYPASS TREADMILL -->
       <section class="content-block">
-        <h2>11. Frequently Asked Questions</h2>
+        <h2>12. Inside the "TrickyStore" &amp; Keybox Bypass Treadmill</h2>
+        <p>
+          Because software-only spoofing fails against KeyMint and StrongBox,
+          advanced users now rely on multi-layered stacks combining root
+          managers (<strong>Magisk</strong>, <strong>KernelSU</strong>, or
+          <strong>APatch</strong>), Zygisk injectors (<strong>ReZygisk</strong>
+          or <strong>ZygiskNext</strong>), fingerprint updaters
+          (<strong>PlayIntegrityFix</strong>), and Binder IPC interception
+          tools like <strong>TrickyStore</strong> that inject leaked OEM
+          <code>keybox.xml</code> certificates. Yet Google now revokes leaked
+          keyboxes within days—turning daily phone usage into an exhausting
+          cat-and-mouse treadmill where your banking app can stop working
+          overnight.
+        </p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="1414141414" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 14: E-WASTE & RIGHT TO REPAIR -->
+      <section class="content-block">
+        <h2>13. Right-to-Repair, E-Waste &amp; The Ecosystem Trap</h2>
+        <p>
+          Locking bootloaders isn't just an inconvenience for hobbyists—it
+          directly fuels global <strong>electronic waste</strong>. Millions of
+          budget and mid-range phones stop receiving official security patches
+          after 2–3 years. An unlockable bootloader lets the open-source
+          community keep that hardware secure with modern Android builds for
+          another 3–5 years. When brands like Vivo and Asus lock hardware
+          permanently—and Google blocks banking and ID apps on unlocked
+          devices—capable phones are forced into landfills just to keep users
+          inside Google's certified ecosystem.
+        </p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="1515151515" data-ad-label="Advertisement"></div>
+
+      <!-- SECTION 15: FAQ & FINAL VERDICT -->
+      <section class="content-block">
+        <h2>14. Frequently Asked Questions</h2>
         <div class="faq-list">
           <details>
             <summary>Can I relock my bootloader after flashing a custom ROM?</summary>
             <p>
-              Only on select devices that support custom AVB (Android Verified
-              Boot) keys, such as Google Pixel with GrapheneOS. On most other
-              brands, relocking with a custom ROM installed will brick the phone.
+              Only on select devices that support custom AVB keys (Yellow State),
+              such as Google Pixel running GrapheneOS. On most other brands,
+              relocking with a custom ROM installed will brick the phone, and on
+              Samsung, Knox (0x1) never resets.
             </p>
           </details>
           <details>
             <summary>Why do banking apps work on an iPhone but fail on an unlocked Android?</summary>
             <p>
-              On iOS, Apple controls every device's hardware-locked bootloader
-              by default. On Android, Google uses Play Integrity to enforce
-              that same locked-down trust model at the app level.
+              On iOS, Apple enforces a hardware-locked bootloader on every unit.
+              On Android, Google uses Play Integrity to enforce that same
+              locked-down trust model at the app level.
             </p>
           </details>
           <details>
-            <summary>Is there any official way to unlock a Vivo or iQOO phone?</summary>
+            <summary>Is there any official way to unlock a Vivo, iQOO, or Asus ROG 8+ phone?</summary>
             <p>
-              No. Vivo and iQOO do not provide any official bootloader unlock
-              tool, code, or portal for consumers.
+              No. Vivo and iQOO offer no official unlock tool, and Asus
+              discontinued its unlock program for all phones released after
+              January 2024.
+            </p>
+          </details>
+          <details>
+            <summary>Does unlocking a bootloader wipe my data?</summary>
+            <p>
+              Yes. Unlocking always triggers a mandatory factory reset to protect
+              user data from physical theft.
             </p>
           </details>
         </div>
 
         <h2>Final Verdict</h2>
         <p>
-          Google and OEMs frame every restriction around "user security," and
-          hardware attestation genuinely helps stop certain malware. Yet when
-          hardware locks (Vivo, Samsung, Xiaomi) combine with software
-          app-blockades (Play Integrity), the result is undeniable: Android's
-          open-source soul is being traded away for a closed, Google-controlled
-          walled garden.
+          Google and phone manufacturers defend every restriction in the name of
+          "user security," and hardware attestation genuinely helps block
+          certain financial malware. Yet when permanent hardware locks (Vivo,
+          Asus, Samsung, Xiaomi) combine with software app-blockades (Play
+          Integrity), the outcome is clear: Android's open-source foundation is
+          quietly being replaced by a closed, Google-controlled walled garden.
         </p>
       </section>
 

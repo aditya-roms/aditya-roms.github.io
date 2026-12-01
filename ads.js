@@ -85,17 +85,37 @@ function initChecker() {
       unlock: "Blocked — Vivo & iQOO offer zero official bootloader unlock tools.",
       canUnlock: false,
     },
+    asus: {
+      unlock: "Discontinued — Asus shut down Zenfone 9/10 servers and offers no unlock tool for ROG Phone 8+ (post-Jan 2024).",
+      canUnlock: false,
+    },
     samsung: {
-      unlock: "Restricted — Newer One UI builds hide OEM Unlocking; unlocking trips Knox 0x1 permanently.",
+      unlock: "Restricted — Newer One UI builds hide OEM Unlocking; unlocking permanently trips Knox 0x1.",
       canUnlock: true,
     },
     xiaomi: {
-      unlock: "Quotas — Requires HyperOS Community approval, 1 device/year limit, and daily quota.",
+      unlock: "Quotas — HyperOS requires Community approval, 1 device/year limit, and daily global quota.",
       canUnlock: true,
     },
     oppo: {
       unlock: "Mostly Locked — Deep Testing portals removed on most global/regional ColorOS & Realme UI models.",
       canUnlock: false,
+    },
+    oneplus_cn: {
+      unlock: "Heavy KYC (China ColorOS) — Requires 60-day account, real-name face verification, and 7-day wait.",
+      canUnlock: true,
+    },
+    oneplus_global: {
+      unlock: "Open Hardware (Global OxygenOS) — Standard fastboot flashing unlock works, but Play Integrity still applies.",
+      canUnlock: true,
+    },
+    motorola: {
+      unlock: "Retail Only — Factory-unlocked Moto G/Edge/Razr use token portal; carrier models are permanently locked.",
+      canUnlock: true,
+    },
+    sony: {
+      unlock: "Open (With Camera Penalty) — Developer World key works on international Xperia, but wipes proprietary camera keys.",
+      canUnlock: true,
     },
     pixel: {
       unlock: "Open Hardware — Standard fastboot flashing unlock works, but Play Integrity still applies.",
