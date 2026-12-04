@@ -315,6 +315,49 @@ code {
   font-size: 0.85rem;
 }
 
+/* Sponsored Redirect Zone Cards */
+.promo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.promo-card-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1d4ed8;
+  margin-bottom: 2px;
+}
+
+.promo-card-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.promo-card-btn {
+  flex-shrink: 0;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
 /* In-article AdSense containers */
 .ad-slot {
   margin: 18px 0;
