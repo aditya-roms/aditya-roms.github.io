@@ -1,31 +1,6 @@
 /**
- * Interactive Checker & Bottom Bar Controls
+ * Interactive 10-Brand Bootloader & Play Integrity Checker
  */
-function initAds() {
-  const adContainers = document.querySelectorAll(".ad-slot");
-  const bottomBar = document.getElementById("bottomAdBar");
-
-  adContainers.forEach((container) => {
-    if (!container.innerHTML.trim()) {
-      container.style.display = "none";
-    }
-  });
-
-  if (bottomBar && !bottomBar.querySelector(".ad-slot--banner")?.innerHTML.trim()) {
-    bottomBar.classList.add("is-hidden");
-    document.body.classList.add("bottom-ad-closed");
-  }
-
-  const closeBtn = document.getElementById("closeBottomAd");
-
-  if (closeBtn && bottomBar) {
-    closeBtn.addEventListener("click", () => {
-      bottomBar.classList.add("is-hidden");
-      document.body.classList.add("bottom-ad-closed");
-    });
-  }
-}
-
 function initChecker() {
   const brandEl = document.getElementById("checkBrand");
   const stateEl = document.getElementById("checkState");
@@ -111,6 +86,5 @@ function initChecker() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initAds();
   initChecker();
 });
