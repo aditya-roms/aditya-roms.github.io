@@ -26,8 +26,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Reserve space so the sticky bottom banner never covers article text */
 body {
-  padding-bottom: 24px;
+  padding-bottom: calc(var(--bottom-bar-height) + 20px);
 }
 
 body.bottom-ad-closed {
