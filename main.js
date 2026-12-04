@@ -85,6 +85,18 @@ function initChecker() {
   updateResult();
 }
 
+function initBottomBannerClose() {
+  const closeBtn = document.getElementById("closeBottomAd");
+  const bottomBar = document.getElementById("bottomAdBar");
+  if (!closeBtn || !bottomBar) return;
+
+  closeBtn.addEventListener("click", () => {
+    bottomBar.classList.add("is-hidden");
+    document.body.classList.add("bottom-ad-closed");
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initBottomBannerClose();
   initChecker();
 });
