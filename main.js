@@ -1,41 +1,20 @@
 /**
- * AdSense Configuration (Live Mode)
- * Publisher ID: ca-pub-4177603653340608
+ * Interactive Checker & Bottom Bar Controls
  */
-const ADSENSE_CONFIG = {
-  client: "ca-pub-4177603653340608",
-};
-
-function renderLiveAd(container) {
-  const slotId = container.dataset.adSlot;
-  const format = container.dataset.adFormat || "auto";
-
-  container.classList.add("ad-slot--live");
-
-  const ins = document.createElement("ins");
-  ins.className = "adsbygoogle";
-  ins.style.display = "block";
-  ins.dataset.adClient = ADSENSE_CONFIG.client;
-  ins.dataset.adSlot = slotId;
-  ins.dataset.adFormat = format;
-  ins.dataset.fullWidthResponsive = "true";
-
-  container.appendChild(ins);
-
-  try {
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  } catch (err) {
-    console.warn("AdSense failed to initialize:", err);
-  }
-}
-
 function initAds() {
   const adContainers = document.querySelectorAll(".ad-slot");
   const bottomBar = document.getElementById("bottomAdBar");
 
   adContainers.forEach((container) => {
-    renderLiveAd(container);
+    if (!container.innerHTML.trim()) {
+      container.style.display = "none";
+    }
   });
+
+  if (bottomBar && !bottomBar.querySelector(".ad-slot--banner")?.innerHTML.trim()) {
+    bottomBar.classList.add("is-hidden");
+    document.body.classList.add("bottom-ad-closed");
+  }
 
   const closeBtn = document.getElementById("closeBottomAd");
 
